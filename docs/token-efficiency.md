@@ -1,61 +1,61 @@
-# 省 token 方法论
+# The Token-Efficiency Playbook
 
-多 Agent 系统的账单，大头不在「干活」，在「互相说话」。一个部门写 2000 字的报告，总经理转述一遍，老板读一遍，另一个部门再读一遍——同一份信息被生成和消费四次。下面的方法全部围绕一个原则：**信息只生成一次、只存一处、按需增量读取。**
-
----
-
-## 1. 禁止聊天整段转发报告
-
-- **为什么省**：转发 = 重新生成 + 对方重新读入。报告越长、链路越长，浪费呈乘数增长。这是多 Agent 系统里最大的单项浪费。
-- **怎么做**：原文入文件或状态表；聊天里只发「链接 + 一句结论」。需要细节的人自己去读原文，且只读他需要的那部分。
-
-## 2. 引用只给链接 + 结论
-
-- **为什么省**：结论一句满足 80% 的决策场景；背景材料按需打开，不预付全部上下文。
-- **怎么做**：汇报、派单、批复条目统一格式：结论在前，证据链接在后。禁止「为了完整」把背景整段贴进来。
-
-## 3. 一次汇报替代轮询
-
-- **为什么省**：早计划 + 午进度 + 晚总结 = 同一件事被描述三遍，还催生大量「收到」式空转对话。
-- **怎么做**：每天一次定版汇报（见协同协议规则四）。定版是快照，增量变化写新行，不重述旧内容。
-
-## 4. 没变化不汇报，队列空不打扰
-
-- **为什么省**：定时巡检如果每次都生成「一切正常」的报告，等于为零信息付费，还训练老板忽略汇报。
-- **怎么做**：巡检先读状态做比对；无新批复、无新卡点、无超期项时静默退出，不产生任何消息。
-
-## 5. 状态结构化承载
-
-- **为什么省**：自然语言长文每次都要整段读入再理解；结构化表格/JSON 可以只读变化的行和字段。
-- **怎么做**：状态表固定字段（事项 / 责任人 / 状态 / 卡点 / 死线 / 批复）。Agent 读状态时按责任人或状态过滤，只载入自己相关的行。
-
-## 6. 部门只读自己线的增量上下文
-
-- **为什么省**：每个 Agent 背全公司历史，上下文随公司年龄线性膨胀，最后大部分 token 花在重读旧事上。
-- **怎么做**：每个部门的常驻上下文 = 自己的职责卡 + 自己那条线的当前状态 + 必要的跨线结论（由总经理压缩成一句话下发）。历史归档进文件，需要时检索，不常驻。
-
-## 7. 批复结构化选项
-
-- **为什么省**：自由文本批复需要 Agent 解析意图、可能误读、误读后还要返工对话。选项点选是零歧义输入。
-- **怎么做**：待拍板项一律给 2–4 个明确选项 + 一句建议，老板点选即入队。备注只在必要时写一句话。
-
-## 8. 常驻规则写短，细节按需取
-
-- **为什么省**：系统提示词是每个对话、每一轮都要付的固定成本。把操作手册全塞进去，等于每句话先交一笔税。
-- **怎么做**：常驻层只放不可违反的硬规则和角色定义（短、稳、少改）；流程细节、模板、案例放文件，任务触发时再读对应那一份。
-
-## 9. 结论带证据指针，不带证据全文
-
-- **为什么省**：贴全文证据是为了「显得可信」，但读的人很少真读。指针可验证，成本为零。
-- **怎么做**：结论后附来源链接或文件路径 + 关键数字。被质疑时再展开——质疑发生的概率远低于预付全文的成本。
-
-## 10. 授权放大减少请示往返
-
-- **为什么省**：每一次「请示—批复」都是一轮完整对话。托底内全权执行（协同协议规则六）直接消掉大部分往返。
-- **怎么做**：把可逆、低风险的决定预先授权给员工并写进职责卡；只保留三类事回老板。错误率低的线继续放大授权。
+In a multi-agent system, the bill is mostly not for doing work — it is for agents talking to each other. One department writes a 2,000-word report, the GM relays it, the owner reads it, another department reads it again: the same information is generated and consumed four times. Every technique below serves one principle: **generate information once, store it once, read it incrementally on demand.**
 
 ---
 
-### 一句话总结
+## 1. Never forward whole reports through chat
 
-> 聊天是通知通道，不是数据库；汇报是快照，不是直播；上下文是按需取用的工具，不是随身行李。
+- **Why it saves**: forwarding means regenerating plus re-reading. The longer the report and the longer the chain, the more the waste multiplies. This is the single largest waste in multi-agent systems.
+- **How**: the original goes into a file or the state table; chat carries only "link + one-line conclusion". Whoever needs detail reads the original — and only the part they need.
+
+## 2. References are link + conclusion
+
+- **Why it saves**: a one-line conclusion covers 80% of decision scenarios. Background material is opened on demand instead of pre-paying the full context.
+- **How**: reports, dispatches, and approval items all use the same shape — conclusion first, evidence link after. Never paste the full background "for completeness".
+
+## 3. One report replaces polling
+
+- **Why it saves**: morning plan + midday progress + evening summary describes the same matter three times and spawns a trail of "noted" exchanges.
+- **How**: one locked report per day (Collaboration Rule 4). The locked report is a snapshot; deltas are written as new rows, old content is never restated.
+
+## 4. No change, no report; empty queue, no interruption
+
+- **Why it saves**: a scheduled sweep that generates an "all normal" report every time is paying for zero information — and training the owner to ignore reports.
+- **How**: sweeps diff the state first. No new approvals, no new blockers, nothing overdue: exit silently, produce no message at all.
+
+## 5. Carry state in structured form
+
+- **Why it saves**: long natural-language text must be read in full and re-understood every time; structured tables and JSON can be read by changed row and field only.
+- **How**: fixed state-table fields (item / owner / status / blocker / deadline / approval). Agents filter by owner or status and load only their own rows.
+
+## 6. Departments read only their own line's delta
+
+- **Why it saves**: if every agent carries the whole company history, context grows linearly with the company's age, and most tokens go to re-reading old matters.
+- **How**: a department's standing context is its role card + the current state of its own line + necessary cross-line conclusions (compressed by the GM into one line). History is archived to files and retrieved when needed, never resident.
+
+## 7. Approvals as structured options
+
+- **Why it saves**: free-text approvals must be parsed for intent, can be misread, and misreads cost rework conversations. Tapping an option is zero-ambiguity input.
+- **How**: every decision item offers 2–4 explicit options plus a one-line recommendation. The owner taps; the item is queued. Notes are one sentence, only when necessary.
+
+## 8. Standing rules short, details on demand
+
+- **Why it saves**: the system prompt is a fixed cost paid in every conversation, every turn. Stuffing the whole operations manual into it taxes every single message.
+- **How**: the resident layer holds only inviolable hard rules and the role definition — short, stable, rarely changed. Process detail, templates, and cases live in files and are read when a task triggers them.
+
+## 9. Conclusions carry evidence pointers, not evidence dumps
+
+- **Why it saves**: pasting full evidence is about looking credible, but readers rarely read it. A pointer is verifiable at zero cost.
+- **How**: attach the source link or file path plus the key number after the conclusion. Expand only when challenged — challenges are far rarer than the cost of pre-paying the full text.
+
+## 10. Wider authorization, fewer approval round-trips
+
+- **Why it saves**: every ask-and-approve cycle is a full conversation round. Autonomous execution inside guardrails (Collaboration Rule 6) deletes most of them.
+- **How**: pre-authorize reversible, low-risk decisions in the role cards; keep only the three owner-only categories. Lines with low error rates earn wider authorization over time.
+
+---
+
+### In one line
+
+> Chat is a notification channel, not a database. Reports are snapshots, not livestreams. Context is a tool you fetch on demand, not luggage you carry.

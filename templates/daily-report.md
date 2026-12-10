@@ -1,37 +1,37 @@
-# 每日定版汇报模板
+# Locked Daily Report Template
 
-> 汇报单次制：每天固定时间定版一次写入状态表。拍板项置顶；老板表内直批；次日逐行回处理结果。没变化的事不重复报。
+> The one-report-a-day rule: locked once a day, at a fixed time, into the state table. Decisions for the owner go on top; the owner approves inline; the next day reports back line by line. Unchanged matters are not re-reported.
 
 ```markdown
-# {{日期}} 定版汇报
+# Locked report — {{date}}
 
-## 🔴 待拍板（置顶）
+## 🔴 Waiting for your call (on top)
 
-| # | 事项 | 选项 | 总经理建议 | 老板批复 |
+| # | Decision | Options | GM recommendation | Owner's approval |
 |---|---|---|---|---|
-| 1 | {{问题一句，背景链接附后}} | A {{选项A}} / B {{选项B}} | {{建议及一句理由}} | |
+| 1 | {{question in one line, background link attached}} | A {{option A}} / B {{option B}} | {{recommendation + one-line reason}} | |
 
-## 一、紧急重要
+## 1. Urgent & important
 
-- {{事项}} — 结论：{{一句}}；证据：{{链接}}；下一步归 {{责任人}}，死线 {{日期}}。
+- {{item}} — Conclusion: {{one line}}; evidence: {{link}}; next step owned by {{owner}}, deadline {{date}}.
 
-## 二、卡点（逐项，超一天必列）
+## 2. Blockers (itemized; anything over a day must be listed)
 
-| 事项 | 卡什么 | 等谁 | 卡了多久 | 解除路径 |
+| Item | Blocked on what | Waiting on whom | Blocked how long | Path to unblock |
 |---|---|---|---|---|
-| {{事项}} | {{卡点}} | {{等谁}} | {{时长}} | {{下一步}} |
+| {{item}} | {{blocker}} | {{who}} | {{duration}} | {{next step}} |
 
-## 三、待审批
+## 3. Awaiting approval
 
-- {{已备好待批的交付物}} — 链接：{{链接}}；批后动作：{{谁执行什么}}。
+- {{finished deliverable awaiting approval}} — link: {{link}}; once approved: {{who does what}}.
 
-## 四、待给意见
+## 4. Awaiting direction
 
-- {{需要老板定方向但不紧急的事项}} — 背景：{{链接}}；不定的代价：{{一句}}。
+- {{matter needing the owner's direction, not urgent}} — background: {{link}}; cost of not deciding: {{one line}}.
 
-## 昨日批复处理结果（逐行回）
+## Yesterday's approvals — outcomes (line by line)
 
-| # | 批复内容 | 处理结果 | 证据链接 |
+| # | Approval | Outcome | Evidence link |
 |---|---|---|---|
-| 1 | {{昨日批复}} | {{已执行 / 执行中 / 卡住及原因}} | {{链接}} |
+| 1 | {{yesterday's approval}} | {{executed / in progress / blocked, with reason}} | {{link}} |
 ```

@@ -1,81 +1,83 @@
-# 协同协议：六条硬规则
+# The Collaboration Protocol: Six Hard Rules
 
-多 Agent 协同翻车，翻的从来不是模型能力，而是组织方式：传话失真、派单没人接、汇报刷屏、批复重复执行。下面六条规则来自一套真实运行的一人 AI 公司，每条都对应一个真实事故类型。把它们写进每个 Agent 的常驻规则里，系统才跑得稳。
+Multi-agent systems rarely fail on model capability. They fail on organization: distorted hand-offs, tasks nobody picked up, reporting spam, approvals executed twice. The six rules below come from a real one-person AI company in daily operation, and each one maps to a real failure mode. Bake them into every agent's standing rules and the system runs steady.
 
----
-
-## 规则一：单一指挥
-
-**老板只对总经理，部门不横向传话。**
-
-- 老板的一切指令、批复、追问，只发给总经理 Agent。
-- 部门之间不直接派活、不互相转达老板的话。跨部门的事由总经理拆单、转派、验收。
-- 部门收到不属于自己编制的活，先停下报总经理，不自行接、不自行转。
-
-为什么：横向传话每过一手就失真一次，且没人对结果负责。单一中枢让每件事都有唯一责任人，老板的上下文也只维护一条线。
-
-## 规则二：流转只走表和文件
-
-**状态只有一个真相源：状态表 + 交付文件。聊天只发链接 + 结论。**
-
-- 进度、交付、卡点，由部门自己写进状态表或交付文件。
-- 禁止在对话之间整段转发报告；引用时只给文件/表行链接 + 一句结论。
-- 任何人问「现在什么状态」，答案永远是去读表，而不是去翻聊天记录。
-
-为什么：聊天记录是流沙——不可检索、不可审计、每个 Agent 还要为读它烧上下文。表和文件是结构化的，按行增量读取，成本低一个数量级。
-
-## 规则三：派单送达制
-
-**立行 ≠ 派达。派单必须送达并拿到接单回音。**
-
-- 总经理在状态表立行之后，必须把任务全文送进责任部门的对话/工作区。
-- 责任部门回接单回音，且回音必须带**执行锚**：真实存在的触发方式（定时任务、排期、文件路径、明确的开始时间），证明这件事真的被安排上了，而不是口头答应。
-- 没有接单回音的派单，视为未派达，总经理负责追；责任不记在部门头上，记在派单人头上。
-- 验收时连执行锚一起验，不只验交付物。
-
-为什么：最常见的事故是「表里写了、责任人根本没看见」，死线到了才发现没人干。送达制把这个洞堵在派单环节。
-
-## 规则四：汇报单次制
-
-**每天只有一次汇报。**
-
-- 固定时间（如每晚 22:30）总经理把当日总结定版写入状态表：拍板项置顶，其下四象限——紧急重要 / 卡点 / 待审批 / 待给意见（格式见 `templates/daily-report.md`）。
-- 卡点逐项写清：卡什么、等谁、卡了多久。超一天的逐项列明，不许等老板问。
-- 老板在表内直接批复；总经理次日逐行回处理结果。问句必须带依据直答，不许只写「收到」。
-- 取消一切早计划、午间进度、晚间进度式的轮询汇报。没变化的事不重复报。
-
-为什么：轮询式汇报烧的是三份钱——员工生成、总经理转述、老板阅读，还制造「看起来很忙」的假象。一次定版，信息密度最高。
-
-## 规则五：批复队列
-
-**批复结构化入队，执行回写，已批置灰。**
-
-- 待拍板项写成结构化条目（问题 / 选项 / 背景链接 / 建议），不写成聊天长文。
-- 老板点选选项即完成批复，批复镜像进同一条执行队列。
-- 执行方领取后执行，结果回写同一条目；条目全程可追溯：谁提的、批的什么、谁执行的、结果如何。
-- 已批条目置灰保留、不可重复领取；晨间同步不许把已批刷回未批。
-
-为什么：自由文本批复容易被漏读、误读、重复执行。队列把「老板的意思」变成机器可执行、可审计的状态。
-
-## 规则六：分级授权
-
-**托底内全权跑，只报结果；只有三类事回老板。**
-
-员工在既定规则与预算托底内，日常执行、跨部门协调（经总经理）、巡查修复闭环，**只报结果，不逐件请示**。只有以下三类事必须回到老板手里落锤：
-
-1. **老板本人账号的动作**——登录、付款、点复审、实名认证类，永远老板自己来。
-2. **方向性取舍**——改定版口径、改业务方向、改对外承诺的实质内容。
-3. **对外承诺与新花钱**——签约、报价、新增付费订阅与采购。
-
-授权按错误率动态调整：连续不出错的线，授权放大；连续出方案事故的线，授权收回、改为事前报批。信任是挣来的，不是配置出来的。
-
-为什么：事事请示，老板变成全公司的瓶颈；事事放权，事故没人兜底。分级授权把老板的注意力只留给不可逆的决定。
+![One day, one report](../assets/workflow.svg)
 
 ---
 
-## 配套纪律（简版）
+## Rule 1: Single chain of command
 
-- **证据先行**：结论必须标注证据来源；无据只能写「待验证」。不许拿自己写进去的东西自证「与官方一致」。
-- **版本认文件本体**：批过的文本以存档文件为准，发送前逐字对版，不凭转述定版。
-- **挂起优先于日程**：有未解除的挂起口径时，执行等放行消息，日程表写当天也不许先行。
-- **验收认真实环境**：呈现类验收用真实入口实测，不用绕缓存的特殊路径自证。
+**The owner talks only to the General Manager. Departments never message sideways.**
+
+- Every instruction, approval, and follow-up from the owner goes to the GM agent.
+- Departments do not assign work to each other or relay the owner's words. Cross-team work is split, re-dispatched, and verified by the GM.
+- A department that receives work outside its roster stops and reports to the GM. It does not quietly accept it or pass it along.
+
+Why: every sideways relay distorts the message once more, and nobody owns the outcome. A single hub gives every matter exactly one accountable owner, and the human only has to maintain one thread of context.
+
+## Rule 2: State lives in tables and files, not chat
+
+**One source of truth: the state table plus deliverable files. Chat carries links + conclusions only.**
+
+- Progress, deliverables, and blockers are written by each department into the state table or deliverable files.
+- Forwarding whole reports between conversations is forbidden; references are a file/table-row link plus a one-line conclusion.
+- "What's the status?" is always answered by reading the table, never by scrolling chat history.
+
+Why: chat history is quicksand — unsearchable, unauditable, and every agent pays context to re-read it. Tables and files are structured and read incrementally by row, an order of magnitude cheaper.
+
+## Rule 3: Confirmed-delivery dispatch
+
+**A row in the table is not a dispatched task. Dispatch means delivery plus an acceptance receipt.**
+
+- After creating the row in the state table, the GM must deliver the full task text into the responsible department's conversation or workspace.
+- The department replies with an acceptance receipt that carries an **execution anchor**: a real trigger — a scheduled job, a calendar slot, a file path, a concrete start time — proving the work is actually scheduled, not just verbally agreed.
+- A dispatch without a receipt counts as not dispatched, and the GM chases it. The fault is recorded against the dispatcher, not the department.
+- Verification covers the execution anchor too, not just the deliverable.
+
+Why: the most common accident is "it was in the table, but the owner of the task never saw it" — discovered at the deadline, with nobody having done the work. Confirmed delivery plugs that hole at dispatch time.
+
+## Rule 4: The one-report-a-day rule
+
+**There is exactly one report per day.**
+
+- At a fixed time (for example 21:30), the GM locks the day's summary into the state table: decisions for the owner on top, then four quadrants — Urgent & important / Blockers / Awaiting approval / Awaiting direction (format: `templates/daily-report.md`).
+- Blockers are itemized: what is blocked, waiting on whom, blocked for how long. Anything blocked over a day is listed explicitly; the owner should never have to ask.
+- The owner approves inline in the table; the GM reports back the next day, line by line. Questions get direct answers with evidence, never a bare "noted".
+- All morning-plan / midday-progress / evening-progress polling reports are abolished. Unchanged matters are not re-reported.
+
+Why: polling reports burn money three times — employees generate them, the GM relays them, the owner reads them — and they manufacture an illusion of busyness. One locked snapshot has the highest information density.
+
+## Rule 5: The approval queue
+
+**Approvals are structured, queued, executed, and written back. Approved items stay visible, greyed out.**
+
+- Decisions are written as structured items (question / options / background link / recommendation), never as long chat messages.
+- Tapping an option completes the approval; it is mirrored into one shared execution queue.
+- The executor claims the item, does the work, and writes the result back to the same item. The full trail is auditable: who proposed it, what was approved, who executed it, with what result.
+- Approved items stay greyed out and cannot be claimed again; morning syncs must never flip an approved item back to pending.
+
+Why: free-text approvals get missed, misread, and executed twice. A queue turns "what the owner meant" into machine-executable, auditable state.
+
+## Rule 6: Tiered authorization
+
+**Inside the guardrails, run autonomously and report results. Only three kinds of decisions return to the owner.**
+
+Within standing rules and budget guardrails, employees handle daily execution, cross-team coordination (via the GM), and inspect-fix loops **without asking first — they report results only**. Only these three come back to the owner for a final call:
+
+1. **Actions on the owner's own accounts** — logins, payments, review submissions, identity verification. Always the owner personally.
+2. **Directional trade-offs** — changing locked positions, business direction, or the substance of external commitments.
+3. **External commitments and new spending** — contracts, quotes, new paid subscriptions and purchases.
+
+Authorization scales with error rate: lines that run clean earn more autonomy; lines that keep producing incidents have it revoked and go back to pre-approval. Trust is earned, not configured.
+
+Why: asking about everything makes the owner the bottleneck of the whole company; authorizing everything leaves incidents unowned. Tiered authorization reserves the owner's attention for irreversible decisions.
+
+---
+
+## Supporting discipline (short version)
+
+- **Evidence first**: every conclusion cites its source; without evidence it is labeled "to be verified". Never use something you wrote yourself as proof of "matches the official source".
+- **The archived file is the version**: approved text is whatever the archived file says. Compare word for word before sending; never finalize from a retelling.
+- **Holds outrank schedules**: while an unresolved hold is in place, execution waits for the release message — even if the calendar says today.
+- **Verify in the real environment**: presentation checks run against the real entry point, not a cache-busting side path that only proves itself.

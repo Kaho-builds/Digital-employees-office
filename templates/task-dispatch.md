@@ -1,23 +1,23 @@
-# 派单模板
+# Task Dispatch Template
 
-> 派单送达制：状态表立行后，必须把本单全文送进责任部门，并拿到带执行锚的接单回音。没有回音 = 未派达。
+> Confirmed-delivery dispatch: after creating the row in the state table, the full text of this dispatch must be delivered to the responsible department, and an acceptance receipt carrying an execution anchor must come back. No receipt = not dispatched.
 
 ```markdown
-## 派单 #{{编号}}：{{任务标题}}
+## Dispatch #{{id}}: {{task title}}
 
-- 责任部门：{{部门}}
-- 死线：{{日期时间，注明时区}}
-- 背景（一句）：{{为什么做，附背景文件链接}}
-- 要做什么：
-  1. {{动作一，写清交付物形态}}
-  2. {{动作二}}
-- 验收标准：{{可测量的完成定义，如：文件入指定目录 + 状态表回填链接 + 移动端截图}}
-- 禁令行：{{本单明确不许做的事，如：不改线上设置 / 不对外发送 / 不动其他部门文件}}
-- 挂起条件：{{若有前置依赖未解除，写明等什么放行；无则写「无」}}
+- Responsible department: {{department}}
+- Deadline: {{date and time, with timezone}}
+- Background (one line): {{why this matters, with a link to the background file}}
+- What to do:
+  1. {{action one, with the deliverable's exact form}}
+  2. {{action two}}
+- Acceptance criteria: {{a measurable definition of done, e.g. file in the specified folder + link written back to the state table + mobile screenshot}}
+- Red lines for this dispatch: {{explicitly forbidden, e.g. do not change live settings / do not send anything externally / do not touch other departments' files}}
+- Hold conditions: {{if a prerequisite is unresolved, state what release it waits for; otherwise "none"}}
 
-### 接单回音（责任部门填）
+### Acceptance receipt (filled in by the responsible department)
 
-- 已接单，执行锚：{{定时任务 / 排期 / 开始时间 / 文件路径，证明已安排上}}
-- 预计交付：{{时间}}
-- 疑问或卡点：{{无 / 写明}}
+- Accepted. Execution anchor: {{scheduled job / calendar slot / start time / file path — proof it is actually scheduled}}
+- Expected delivery: {{time}}
+- Questions or blockers: {{none / describe}}
 ```

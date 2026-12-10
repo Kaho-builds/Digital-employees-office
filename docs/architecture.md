@@ -1,83 +1,87 @@
-# 架构：组织、三层办公室与数据流
+# Architecture: Organization, the Three-Floor Office, and Data Flow
 
-## 1. 组织架构
+![Organization and data flow](../assets/architecture.svg)
+
+## 1. Organization
 
 ```
-董事长（真人老板）
-   │  只对总经理：定方向、批复、本人账号动作
+Owner (human founder)
+   │  talks only to the General Manager: direction, approvals, own-account actions
    ▼
-总经理（AI Agent，唯一中枢）
-   │  派单、验收、汇总、追卡点
-   ├── SEO 部
-   ├── 社媒部
-   ├── 品牌设计部
-   ├── 内容部
-   ├── 技术部
-   ├── 客服部
-   └── 法务部
+General Manager (AI agent, the single hub)
+   │  dispatch, verification, summaries, chasing blockers
+   ├── SEO
+   ├── Social Media
+   ├── Brand Design
+   ├── Content
+   ├── Engineering
+   ├── Customer Service
+   └── Legal
 ```
 
-设计要点：
+Design points:
 
-- **老板只有一个下属**：总经理。老板不直接指挥部门，部门也不直接找老板。所有信息经总经理收敛，老板的注意力只花在拍板上。
-- **部门之间不横向传话**：跨部门协作由总经理拆单、转派。横向传话是多 Agent 系统里失真和重复劳动的第一来源。
-- **每个部门是一个独立上下文**：有自己的职责卡（见 `agents/`）、自己的状态行、自己的文件区。它只读自己那条线的增量，不背全公司历史。
-- **编制可伸缩**：示例编制 11 个工位（含总经理与预留位）。新设部门 = 新写一张职责卡 + 状态表加一行 + 办公室加一个工位，三处同步。
+- **The owner has exactly one direct report**: the General Manager. The owner never directs departments, and departments never go to the owner. Everything converges through the GM, so the owner's attention is spent only on decisions.
+- **No sideways messaging between departments**: cross-team work is split and re-dispatched by the GM. Sideways relay is the number-one source of distortion and duplicated work in multi-agent systems.
+- **Each department is an isolated context**: its own role card (see `agents/`), its own row in the state table, its own file area. It reads only the delta of its own line and never carries the whole company history.
+- **The roster scales**: the example roster has 11 workstations (including the GM and spare seats). Adding a department means three synchronized changes: a new role card, a new row in the state table, and a new workstation in the office.
 
-## 2. 三层办公室布局
+## 2. The three-floor office
 
-总裁办公室是这套系统的可视化层，设计成一栋三层小楼（3D 场景或平面状态板均可，关键是信息分层）：
+The office is the visual layer of the system, laid out as a three-floor building (a 3D scene or a flat status board both work — what matters is the information layering):
 
-| 层 | 放什么 | 为什么 |
+![The three-floor office](../assets/office-layout.svg)
+
+| Floor | What lives there | Why |
 |---|---|---|
-| 一楼 · 大堂与执行层 | 各部门工位、状态气泡（正在干 / 等批 / 卡住） | 一眼看全谁在忙、谁闲着、谁卡住 |
-| 二楼 · 管理层 | 总经理办公室、会议室、数据大屏 | 汇总与决策发生的地方，数字面板必须清晰、屏前不站员工挡视线 |
-| 三楼 · 董事长办公室 | 「等你拍板」面板、当日定版汇报 | 老板的地盘，只放需要他本人处理的东西 |
+| Floor 1 · Lobby & execution | Department workstations, status bubbles (working / waiting / blocked) | See at a glance who is busy, who is idle, who is stuck |
+| Floor 2 · Management | GM's office, meeting room, data wall | Where summaries and decisions happen; the numbers must stay readable, with nobody standing in front of the screen |
+| Floor 3 · Owner's office | The "Waiting for your call" approval panel, the locked daily report | The owner's floor holds only what needs the owner personally |
 
-状态板常驻三项计数：**正在干 / 等你拍板 / 卡住**。这三个数字就是老板打开办公室第一眼要看的全部。
+The status board always shows three counters: **Working / Waiting for your call / Blocked**. Those three numbers are everything the owner needs on first glance.
 
-本仓库的 `office/index.html` 是这套布局的单文件演示实现（状态板 + 工位网格 + 拍板面板），可直接打开，也可作为接真实数据的前端骨架。
+`office/index.html` in this repo is a single-file demo implementation of this layout (status board + workstation floors + approval panel). Open it directly, or use it as the front-end skeleton for your real data.
 
-## 3. 数据流
+## 3. Data flow
 
-### 3.1 状态单源
+### 3.1 One source of truth for state
 
-所有部门的进度、交付、卡点，只写进**一张状态表**（电子表格、JSON 或数据库均可）和**交付文件**。聊天里不承载状态，只发链接 + 一句结论。
+Every department writes its progress, deliverables, and blockers into **one state table** (spreadsheet, JSON, or database) and **deliverable files**. Chat never carries state; it carries only links plus a one-line conclusion.
 
 ```
-部门干活 ──写──▶ 状态表 / 交付文件 ◀──读── 总经理汇总
-                      │
-                      └──▶ 总裁办公室状态板（只读渲染）
+Departments work ──write──▶ State table / files ◀──read── GM summarizes
+                                  │
+                                  └──▶ Office status board (read-only render)
 ```
 
-好处：任何人（包括老板和新加入的 Agent）想知道现状，读同一处，不存在「他说完成了、她说没收到」的版本战争；上下文也只在需要时按行读取，不整段搬运。
+The payoff: anyone — the owner, or a newly added agent — reads the same place to learn the current state. There is no "he said it's done, she said she never got it" version war, and context is read by row, on demand, instead of being hauled around in bulk.
 
-### 3.2 批复队列
+### 3.2 The approval queue
 
-需要老板拍板的事不进聊天长文，进**批复队列**：
+Anything that needs the owner's call does not go into a long chat message. It goes into the **approval queue**:
 
-1. 总经理（或部门经总经理）把待拍板项写成结构化条目：问题、选项、背景链接、建议。
-2. 老板在拍板面板（或状态表的批复列）点选选项，可附一句备注。
-3. 批复自动镜像进**同一条执行队列**，条目状态变为「已批」，在面板上置灰保留供核对。
-4. 执行方领取执行，完成后把结果回写到同一条目，状态变为「已执行」。
-5. 已批条目不可重复领取——防的是「同一件事被执行两次」和「批过的又被刷回未批」。
+1. The GM (or a department, via the GM) writes the decision as a structured item: question, options, background link, recommendation.
+2. The owner taps an option on the approval panel (or in the state table's approval column), optionally with a one-line note.
+3. The approval is mirrored into **one shared execution queue**; the item flips to "approved" and stays visible, greyed out, for audit.
+4. The executor claims it, does the work, and writes the result back to the same item, which flips to "executed".
+5. Approved items can never be claimed twice — this prevents both "the same thing executed twice" and "an approved item flipping back to pending".
 
-条目结构见 `templates/approval-queue.example.json`。
+Item structure: see `templates/approval-queue.example.json`.
 
-### 3.3 每日定版
+### 3.3 The locked daily report
 
-每天固定时间（如 22:30）总经理把当日总结**定版**写入状态表：拍板项置顶，其下四象限（紧急重要 / 卡点 / 待审批 / 待给意见）。老板在表内直接批复。次日总经理逐行回处理结果——问句必须带依据直答，不许只写「收到」。
+At a fixed time each day (for example 21:30), the GM **locks** the day's summary into the state table: decisions waiting for the owner on top, then four quadrants — Urgent & important / Blockers / Awaiting approval / Awaiting direction. The owner approves inline in the table. The next day, the GM reports back line by line on how each approval was handled — questions must be answered directly with evidence, never with a bare "noted".
 
-定版是快照：之后的状态变化写新行，不改旧定版。历史因此可审计。
+A locked report is a snapshot: later state changes are written as new rows, never edited into the old snapshot. History stays auditable.
 
-### 3.4 巡检
+### 3.4 Scheduled sweeps
 
-定时巡检只做两件事：读批复队列（有新批复就执行、回写）、读状态表（有卡点超期就升级提醒）。队列为空、状态无变化时**静默**，不发消息、不烧上下文。
+A periodic sweep does exactly two things: read the approval queue (execute and write back anything newly approved) and read the state table (escalate overdue blockers). When the queue is empty and nothing has changed, the sweep exits **silently** — no message, no burned context.
 
-## 4. 一次完整流转示例（演示）
+## 4. One complete flow, end to end (demo)
 
-1. 社媒部在状态表写下卡点：「新品图未到，今日帖子排期受影响」，状态标为卡住。
-2. 总经理读到卡点，给品牌设计部派单（走派单格式，见 `templates/task-dispatch.md`），品牌部回接单回音并给出交付锚点（文件路径 + 时间）。
-3. 品牌部交付图片文件，状态表更新为已交付；社媒部读状态继续排期。全程没有一句部门间的聊天传话。
-4. 晚间定版汇报里，这条卡点出现在「卡点」象限并标注已解除；同时一条「下周选品方向」进入拍板面板。
-5. 老板点选批复，条目入队；总经理次日领取、拆单给相关部门，执行结果回写条目。
+1. Social Media writes a blocker into the state table: "New product photos haven't arrived; today's post schedule is at risk", status: blocked.
+2. The GM reads the blocker and dispatches a task to Brand Design (using the dispatch format in `templates/task-dispatch.md`). Brand replies with an acceptance receipt and a delivery anchor (file path + time).
+3. Brand delivers the image files and updates the state table to delivered; Social reads the state and resumes scheduling. Not one sideways chat message was exchanged.
+4. In the evening's locked report, the blocker appears in the Blockers quadrant, marked resolved; meanwhile "next week's product direction" lands on the approval panel.
+5. The owner taps an option; the item enters the queue. The next day the GM claims it, splits it into department tasks, and writes the execution result back to the item.

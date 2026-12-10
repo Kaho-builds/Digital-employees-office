@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241d4d"/><stop offset=".55" stop-color="#141126"/><stop offset="1" stop-color="#0b0918"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d27a"/><stop offset=".5" stop-color="#fff3cf"/><stop offset="1" stop-color="#c9a44a"/></linearGradient></defs>
+<rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+
+<circle cx="90" cy="52" r="2" fill="#f3d27a" opacity="0.8"/><circle cx="210" cy="34" r="1.6" fill="#f3d27a" opacity="0.6"/><circle cx="700" cy="44" r="2" fill="#f3d27a" opacity="0.7"/><circle cx="790" cy="90" r="1.5" fill="#f3d27a" opacity="0.5"/><circle cx="640" cy="300" r="1.8" fill="#f3d27a" opacity="0.5"/><circle cx="120" cy="320" r="1.6" fill="#f3d27a" opacity="0.5"/><circle cx="760" cy="180" r="1.4" fill="#f3d27a" opacity="0.45"/>
+<text x="64" y="72" font-size="15" fill="#f3d27a" text-anchor="start" font-weight="600" letter-spacing="3">ONE-PERSON AI COMPANY · OPERATING SYSTEM</text>
+<text x="62" y="142" font-size="62" fill="#ffffff" text-anchor="start" font-weight="800">Digital Employees</text>
+<text x="62" y="208" font-size="62" font-weight="800" fill="url(#gold)">+ Office</text>
+<text x="64" y="252" font-size="20" fill="#b6aede" text-anchor="start" font-weight="400">One human founder. A team of AI department agents.</text>
+<text x="64" y="282" font-size="18" fill="#8d84bd" text-anchor="start" font-weight="400">A visual office, a collaboration protocol, and a token budget that survives.</text>
+<rect x="64" y="304" width="223" height="32" rx="16" fill="#f3d27a" fill-opacity=".1" stroke="#f3d27a" stroke-opacity=".45"/>
+<text x="175.3" y="325" font-size="14" fill="#f7ead0" text-anchor="middle" font-weight="600">Single chain of command</text>
+<rect x="298.6" y="304" width="165" height="32" rx="16" fill="#f3d27a" fill-opacity=".1" stroke="#f3d27a" stroke-opacity=".45"/>
+<text x="381.20000000000005" y="325" font-size="14" fill="#f7ead0" text-anchor="middle" font-weight="600">One report a day</text>
+<rect x="475.8" y="304" width="149" height="32" rx="16" fill="#f3d27a" fill-opacity=".1" stroke="#f3d27a" stroke-opacity=".45"/>
+<text x="550.2" y="325" font-size="14" fill="#f7ead0" text-anchor="middle" font-weight="600">Approval queue</text>
+<rect x="636.6" y="304" width="157" height="32" rx="16" fill="#f3d27a" fill-opacity=".1" stroke="#f3d27a" stroke-opacity=".45"/>
+<text x="715.1" y="325" font-size="14" fill="#f7ead0" text-anchor="middle" font-weight="600">Token-efficient</text>
+<rect x="872" y="64" width="264" height="70" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<rect x="872" y="64" width="6" height="70" rx="3" fill="#f3d27a"/>
+<rect x="906" y="98" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="916" cy="88" r="5" fill="#f3d27a"/>
+<rect x="872" y="146" width="264" height="70" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<rect x="872" y="146" width="6" height="70" rx="3" fill="#8b7cf0"/>
+<rect x="906" y="180" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="916" cy="170" r="5" fill="#f3d27a"/>
+<rect x="936" y="180" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="946" cy="170" r="5" fill="#3ddc84"/>
+<rect x="966" y="180" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="976" cy="170" r="5" fill="#3ddc84"/>
+<rect x="872" y="228" width="264" height="70" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<rect x="872" y="228" width="6" height="70" rx="3" fill="#7ee2a8"/>
+<rect x="906" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="916" cy="252" r="5" fill="#f3d27a"/>
+<rect x="936" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="946" cy="252" r="5" fill="#3ddc84"/>
+<rect x="966" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="976" cy="252" r="5" fill="#3ddc84"/>
+<rect x="996" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="1006" cy="252" r="5" fill="#ff6b6b"/>
+<rect x="1026" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="1036" cy="252" r="5" fill="#3ddc84"/>
+<rect x="1056" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="1066" cy="252" r="5" fill="#3ddc84"/>
+<rect x="1086" y="262" width="20" height="12" rx="3" fill="#ffffff" fill-opacity=".14"/>
+<circle cx="1096" cy="252" r="5" fill="#f3d27a"/>
+<text x="1004.0" y="52" font-size="13" fill="#a79fd0" text-anchor="middle" font-weight="600" letter-spacing="3">THE OFFICE</text>
+<path d="M858 64 L1004.0 34 L1150 64" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linecap="round"/>
+</svg>

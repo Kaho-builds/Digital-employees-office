@@ -1,1 +1,90 @@
-{"_comment":"虚构演示数据，与 office/index.html 内嵌数据一致。真实使用时把状态表导出成这个结构即可驱动办公室前端。","approvals":[{"id":"APR-0001","options":["A 扩充现有品类变体","B 试水新品类小批量"],"recommendation":"A","status":"pending","title":"下周选品方向二选一（演示）"},{"id":"APR-0003","options":["A 立项，下周开更","B 先储备选题再议"],"recommendation":"B","status":"pending","title":"新增一个内容栏目是否立项（演示）"}],"company":"示例公司（演示）","summary":{"blocked":1,"waiting_approval":2,"working":5},"updated_at":"2026-01-05T21:30:00+08:00","workstations":[{"floor":2,"id":"gm","name":"总经理","status":"working","task":"汇总今日定版汇报"},{"floor":1,"id":"seo","name":"SEO 部","status":"working","task":"新页面收录巡检"},{"floor":1,"id":"social","name":"社媒部","status":"working","task":"晚高峰帖子排期"},{"floor":1,"id":"brand","name":"品牌设计部","status":"blocked","task":"等产品素材到位"},{"floor":1,"id":"content","name":"内容部","status":"working","task":"本周第二篇文章成稿"},{"floor":1,"id":"engineering","name":"技术部","status":"working","task":"移动端验收回归"},{"floor":1,"id":"service","name":"客服部","status":"idle","task":"咨询队列已清空"},{"floor":1,"id":"legal","name":"法务部","status":"idle","task":"政策文本季度复核待排期"}]}
+{
+  "_comment": "Fictional demo data, mirroring the data embedded in office/index.html. In real use, export your state table into this shape and it drives the office front end.",
+  "company": "Example Company (demo)",
+  "updated_at": "2026-01-05T21:30:00+08:00",
+  "summary": {
+    "working": 5,
+    "waiting_approval": 2,
+    "blocked": 1
+  },
+  "workstations": [
+    {
+      "id": "gm",
+      "name": "General Manager",
+      "floor": 2,
+      "status": "working",
+      "task": "Compiling today's locked report"
+    },
+    {
+      "id": "seo",
+      "name": "SEO",
+      "floor": 1,
+      "status": "working",
+      "task": "Indexing sweep for new pages"
+    },
+    {
+      "id": "social",
+      "name": "Social Media",
+      "floor": 1,
+      "status": "working",
+      "task": "Scheduling the evening peak posts"
+    },
+    {
+      "id": "brand",
+      "name": "Brand Design",
+      "floor": 1,
+      "status": "blocked",
+      "task": "Waiting for product assets to arrive"
+    },
+    {
+      "id": "content",
+      "name": "Content",
+      "floor": 1,
+      "status": "working",
+      "task": "Drafting this week's second article"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "floor": 1,
+      "status": "working",
+      "task": "Mobile verification regression"
+    },
+    {
+      "id": "service",
+      "name": "Customer Service",
+      "floor": 1,
+      "status": "idle",
+      "task": "Inbox queue cleared"
+    },
+    {
+      "id": "legal",
+      "name": "Legal",
+      "floor": 1,
+      "status": "idle",
+      "task": "Quarterly policy-text review to be scheduled"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "APR-0001",
+      "title": "Next week's product direction: pick one (demo)",
+      "options": [
+        "A Expand variants of the current line",
+        "B Trial a new category in a small batch"
+      ],
+      "recommendation": "A",
+      "status": "pending"
+    },
+    {
+      "id": "APR-0003",
+      "title": "Approve a new content column? (demo)",
+      "options": [
+        "A Approve — starts next week",
+        "B Build up the topic reserve first"
+      ],
+      "recommendation": "B",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 总裁办公室 · 演示</title>
+<title>Digital Employees + Office · Demo</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
-    font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-family: "Segoe UI",system-ui,-apple-system,sans-serif;
     background: radial-gradient(1200px 600px at 50% -10%, #2a2350 0%, #141126 55%, #0b0918 100%);
     color:#ece9f7; min-height:100vh; padding:28px 18px 40px;
   }
@@ -17,7 +17,7 @@
     background:linear-gradient(90deg,#f3d27a,#fff3cf,#c9a44a); -webkit-background-clip:text; background-clip:text; color:transparent; }
   header p { color:#a79fd0; margin-top:6px; font-size:13px; letter-spacing:.2em; }
 
-  /* 状态板 */
+  /* Status board */
   .board { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:26px; }
   .stat { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
     border-radius:16px; padding:18px; text-align:center; backdrop-filter:blur(6px); }
@@ -25,7 +25,7 @@
   .stat .lbl { color:#a79fd0; font-size:13px; margin-top:4px; letter-spacing:.15em; }
   .stat.working .num{color:#7ee2a8}.stat.waiting .num{color:#f3d27a}.stat.blocked .num{color:#ff8f8f}
 
-  /* 三层楼 */
+  /* Three floors */
   .building { perspective:900px; display:flex; flex-direction:column; gap:14px; margin-bottom:26px; }
   .floor { background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:16px 18px 20px;
@@ -44,7 +44,7 @@
   .desk .st { font-size:11px; letter-spacing:.12em; color:#8d84bd; margin-top:6px; }
   .desk.boss { border-color:rgba(243,210,122,.55); background:linear-gradient(160deg,rgba(243,210,122,.14),rgba(10,8,26,.55)); }
 
-  /* 拍板面板 */
+  /* Approval panel */
   .panel { background:rgba(255,255,255,.05); border:1px solid rgba(243,210,122,.35);
     border-radius:18px; padding:20px; margin-bottom:22px; }
   .panel h2 { font-size:17px; letter-spacing:.12em; margin-bottom:4px; }
@@ -73,69 +73,69 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>AI 总裁办公室</h1>
-    <p>一人 AI 公司 · 状态板 · 等你拍板</p>
+    <h1>Digital Employees + Office</h1>
+    <p>ONE-PERSON AI COMPANY · STATUS BOARD · WAITING FOR YOUR CALL</p>
   </header>
 
   <section class="board">
-    <div class="stat working"><div class="num" id="nWorking">–</div><div class="lbl">正在干</div></div>
-    <div class="stat waiting"><div class="num" id="nWaiting">–</div><div class="lbl">等你拍板</div></div>
-    <div class="stat blocked"><div class="num" id="nBlocked">–</div><div class="lbl">卡住</div></div>
+    <div class="stat working"><div class="num" id="nWorking">–</div><div class="lbl">WORKING</div></div>
+    <div class="stat waiting"><div class="num" id="nWaiting">–</div><div class="lbl">WAITING FOR YOUR CALL</div></div>
+    <div class="stat blocked"><div class="num" id="nBlocked">–</div><div class="lbl">BLOCKED</div></div>
   </section>
 
   <section class="building" id="building"></section>
 
   <section class="panel">
-    <h2>👑 等你拍板</h2>
-    <p class="sub">点选即批复，条目自动进入执行队列，已批置灰、不可重复执行。</p>
+    <h2>👑 Waiting for your call</h2>
+    <p class="sub">Tap an option to approve. The item enters the execution queue, greys out, and can never run twice.</p>
     <div id="approvals"></div>
   </section>
 
   <section class="queue">
-    <h2>✅ 执行队列</h2>
-    <ul id="queueList"><li class="empty">暂无已批条目，去上面拍板试试。</li></ul>
+    <h2>✅ Execution queue</h2>
+    <ul id="queueList"><li class="empty">Nothing approved yet — try the panel above.</li></ul>
   </section>
 
-  <footer>本页为开源演示，全部为虚构演示数据（demo），不含真实业务信息。<br>数据结构见仓库 data/demo-state.json，换成你自己的状态表即可驱动。</footer>
+  <footer>Open-source demo. All data on this page is fictional demo data; no real business information.<br>Data shape: see data/demo-state.json in the repo — point it at your own state table to drive it.</footer>
 </div>
 
 <script>
-// ===== 演示数据（与 data/demo-state.json 一致）=====
+// ===== Demo data (mirrors data/demo-state.json) =====
 const DEMO = {
   summary: { working: 5, waiting_approval: 2, blocked: 1 },
   workstations: [
-    { id:"boss", name:"董事长办公室", floor:3, status:"idle",    task:"只做三件事：定方向、批复、本人账号动作", boss:true },
-    { id:"gm",   name:"总经理",       floor:2, status:"working", task:"汇总今日定版汇报" },
-    { id:"seo",  name:"SEO 部",       floor:1, status:"working", task:"新页面收录巡检" },
-    { id:"social",name:"社媒部",      floor:1, status:"working", task:"晚高峰帖子排期" },
-    { id:"brand",name:"品牌设计部",   floor:1, status:"blocked", task:"等产品素材到位" },
-    { id:"content",name:"内容部",     floor:1, status:"working", task:"本周第二篇文章成稿" },
-    { id:"engineering",name:"技术部", floor:1, status:"working", task:"移动端验收回归" },
-    { id:"service",name:"客服部",     floor:1, status:"idle",    task:"咨询队列已清空" },
-    { id:"legal",name:"法务部",       floor:1, status:"idle",    task:"政策文本季度复核待排期" }
+    { id:"boss", name:"Owner’s Office", floor:3, status:"idle",    task:"Only three jobs: direction, approvals, own-account actions", boss:true },
+    { id:"gm",   name:"General Manager", floor:2, status:"working", task:"Compiling today’s locked report" },
+    { id:"seo",  name:"SEO",          floor:1, status:"working", task:"Indexing sweep for new pages" },
+    { id:"social",name:"Social Media", floor:1, status:"working", task:"Scheduling the evening peak posts" },
+    { id:"brand",name:"Brand Design", floor:1, status:"blocked", task:"Waiting for product assets to arrive" },
+    { id:"content",name:"Content",      floor:1, status:"working", task:"Drafting this week’s second article" },
+    { id:"engineering",name:"Engineering",  floor:1, status:"working", task:"Mobile verification regression" },
+    { id:"service",name:"Customer Service", floor:1, status:"idle", task:"Inbox queue cleared" },
+    { id:"legal",name:"Legal",        floor:1, status:"idle",    task:"Quarterly policy-text review to be scheduled" }
   ],
   approvals: [
-    { id:"APR-0001", title:"下周选品方向二选一（演示）",
-      options:["A 扩充现有品类变体","B 试水新品类小批量"], recommendation:"A", status:"pending" },
-    { id:"APR-0003", title:"新增一个内容栏目是否立项（演示）",
-      options:["A 立项，下周开更","B 先储备选题再议"], recommendation:"B", status:"pending" }
+    { id:"APR-0001", title:"Next week’s product direction: pick one (demo)",
+      options:["A Expand variants of the current line","B Trial a new category in a small batch"], recommendation:"A", status:"pending" },
+    { id:"APR-0003", title:"Approve a new content column? (demo)",
+      options:["A Approve — starts next week","B Build up the topic reserve first"], recommendation:"B", status:"pending" }
   ]
 };
 const FLOORS = [
-  { n:3, name:"三楼", desc:"董事长办公室" },
-  { n:2, name:"二楼", desc:"管理层 · 总经理坐镇" },
-  { n:1, name:"一楼", desc:"大堂与执行层" }
+  { n:3, name:"FLOOR 3", desc:"Owner’s office" },
+  { n:2, name:"FLOOR 2", desc:"Management · GM on duty" },
+  { n:1, name:"FLOOR 1", desc:"Lobby & execution floor" }
 ];
-const ST = { working:"● 正在干", blocked:"● 卡住", idle:"○ 待命" };
+const ST = { working:"● Working", blocked:"● Blocked", idle:"○ Idle" };
 
-// 状态板
+// Status board
 function renderBoard(){
   const waiting = DEMO.approvals.filter(a=>a.status==="pending").length;
   document.getElementById("nWorking").textContent = DEMO.workstations.filter(w=>w.status==="working").length;
   document.getElementById("nBlocked").textContent = DEMO.workstations.filter(w=>w.status==="blocked").length;
   document.getElementById("nWaiting").textContent = waiting;
 }
-// 三层楼 + 工位
+// Floors + workstations
 function renderBuilding(){
   document.getElementById("building").innerHTML = FLOORS.map(f=>{
     const desks = DEMO.workstations.filter(w=>w.floor===f.n).map(w=>`
@@ -147,12 +147,12 @@ function renderBuilding(){
     return `<div class="floor"><h2>${f.name}<span>${f.desc}</span></h2><div class="desks">${desks}</div></div>`;
   }).join("");
 }
-// 拍板面板 + 执行队列
+// Approval panel + execution queue
 const queue = [];
 function renderApprovals(){
   document.getElementById("approvals").innerHTML = DEMO.approvals.map(a=>`
     <div class="appr${a.status!=="pending"?" done":""}" id="appr-${a.id}">
-      <div class="t">${a.title}<span class="rec">总经理建议 ${a.recommendation}</span></div>
+      <div class="t">${a.title}<span class="rec">GM recommends ${a.recommendation}</span></div>
       <div class="opts">${a.options.map((o,i)=>`
         <button class="opt" ${a.status!=="pending"?"disabled":""}
           onclick="approve('${a.id}',${i})">${o}</button>`).join("")}
@@ -162,12 +162,12 @@ function renderApprovals(){
 function renderQueue(){
   const ul = document.getElementById("queueList");
   ul.innerHTML = queue.length
-    ? queue.map(q=>`<li>✅ ${q.id} · ${q.title} → 已批「${q.choice}」，等待执行方领取并回写结果</li>`).join("")
-    : `<li class="empty">暂无已批条目，去上面拍板试试。</li>`;
+    ? queue.map(q=>`<li>✅ ${q.id} · ${q.title} → approved: "${q.choice}" — awaiting executor claim and write-back</li>`).join("")
+    : `<li class="empty">Nothing approved yet — try the panel above.</li>`;
 }
 function approve(id, idx){
   const a = DEMO.approvals.find(x=>x.id===id);
-  if(!a || a.status!=="pending") return;           // 已批不可重复执行
+  if(!a || a.status!=="pending") return;           // Approved items can never run twice
   a.status = "approved";
   queue.push({ id:a.id, title:a.title, choice:a.options[idx] });
   renderApprovals();

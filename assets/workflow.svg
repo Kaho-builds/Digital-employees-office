@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241d4d"/><stop offset=".55" stop-color="#141126"/><stop offset="1" stop-color="#0b0918"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d27a"/><stop offset=".5" stop-color="#fff3cf"/><stop offset="1" stop-color="#c9a44a"/></linearGradient></defs>
+<rect width="1200" height="540" rx="24" fill="url(#bg)"/>
+
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8b7cf0"/></marker><marker id="ahg" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#f3d27a"/></marker></defs>
+
+<text x="56" y="58" font-size="30" fill="#ffffff" text-anchor="start" font-weight="800">One day, one report</text>
+<text x="56" y="88" font-size="16" fill="#a79fd0" text-anchor="start" font-weight="400">Where the tokens are saved: information is generated once, stored once, read incrementally.</text>
+<rect x="48" y="140" width="208" height="210" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<circle cx="82" cy="176" r="17" fill="#f3d27a"/><text x="82" y="183" font-size="17" font-weight="800" fill="#241c05" text-anchor="middle">1</text>
+<text x="108" y="183" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">Dispatch</text>
+<text x="72" y="226" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">Task lands in the</text>
+<text x="72" y="250" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">department’s workspace</text>
+<line x1="72" y1="292" x2="232" y2="292" stroke="#ffffff" stroke-opacity=".12"/>
+<text x="72" y="318" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">no “I thought</text>
+<text x="72" y="339" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">someone had it”</text>
+<line x1="260" y1="245" x2="276" y2="245" stroke="#f3d27a" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="280" y="140" width="208" height="210" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<circle cx="314" cy="176" r="17" fill="#f3d27a"/><text x="314" y="183" font-size="17" font-weight="800" fill="#241c05" text-anchor="middle">2</text>
+<text x="340" y="183" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">Acceptance</text>
+<text x="304" y="226" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">Task owner replies</text>
+<text x="304" y="250" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">with an execution anchor</text>
+<line x1="304" y1="292" x2="464" y2="292" stroke="#ffffff" stroke-opacity=".12"/>
+<text x="304" y="318" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">proof it is</text>
+<text x="304" y="339" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">actually scheduled</text>
+<line x1="492" y1="245" x2="508" y2="245" stroke="#f3d27a" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="512" y="140" width="208" height="210" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<circle cx="546" cy="176" r="17" fill="#f3d27a"/><text x="546" y="183" font-size="17" font-weight="800" fill="#241c05" text-anchor="middle">3</text>
+<text x="572" y="183" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">Execute</text>
+<text x="536" y="226" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">Progress and blockers go</text>
+<text x="536" y="250" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">to the state table</text>
+<line x1="536" y1="292" x2="696" y2="292" stroke="#ffffff" stroke-opacity=".12"/>
+<text x="536" y="318" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">chat carries links</text>
+<text x="536" y="339" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">+ conclusions only</text>
+<line x1="724" y1="245" x2="740" y2="245" stroke="#f3d27a" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="744" y="140" width="208" height="210" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<circle cx="778" cy="176" r="17" fill="#f3d27a"/><text x="778" y="183" font-size="17" font-weight="800" fill="#241c05" text-anchor="middle">4</text>
+<text x="804" y="183" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">One locked report</text>
+<text x="768" y="226" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">21:30, decisions on top,</text>
+<text x="768" y="250" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">then four quadrants</text>
+<line x1="768" y1="292" x2="928" y2="292" stroke="#ffffff" stroke-opacity=".12"/>
+<text x="768" y="318" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">replaces all-day</text>
+<text x="768" y="339" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">status polling</text>
+<line x1="956" y1="245" x2="972" y2="245" stroke="#f3d27a" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="976" y="140" width="208" height="210" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity="0.16"/>
+<circle cx="1010" cy="176" r="17" fill="#f3d27a"/><text x="1010" y="183" font-size="17" font-weight="800" fill="#241c05" text-anchor="middle">5</text>
+<text x="1036" y="183" font-size="15" fill="#ffffff" text-anchor="start" font-weight="700">Approval queue</text>
+<text x="1000" y="226" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">Tap an option → execute</text>
+<text x="1000" y="250" font-size="14.5" fill="#b6aede" text-anchor="start" font-weight="400">→ write the result back</text>
+<line x1="1000" y1="292" x2="1160" y2="292" stroke="#ffffff" stroke-opacity=".12"/>
+<text x="1000" y="318" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">zero-ambiguity input,</text>
+<text x="1000" y="339" font-size="13" fill="#7ee2a8" text-anchor="start" font-weight="400">no double execution</text>
+<rect x="48" y="392" width="1104" height="84" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#f3d27a" stroke-opacity="0.4"/>
+<text x="600" y="428" font-size="20" fill="#f7ead0" text-anchor="middle" font-weight="700">Chat is a notification channel, not a database.</text>
+<text x="600" y="456" font-size="15" fill="#a79fd0" text-anchor="middle" font-weight="400">Reports are snapshots, not livestreams. Context is fetched on demand, not carried as luggage.</text>
+</svg>
