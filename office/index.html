@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 总裁办公室 · 演示</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #2a2350 0%, #141126 55%, #0b0918 100%);
+    color:#ece9f7; min-height:100vh; padding:28px 18px 40px;
+  }
+  .wrap { max-width:1080px; margin:0 auto; }
+  header { text-align:center; margin-bottom:22px; }
+  header h1 { font-size:30px; letter-spacing:.14em; font-weight:700;
+    background:linear-gradient(90deg,#f3d27a,#fff3cf,#c9a44a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header p { color:#a79fd0; margin-top:6px; font-size:13px; letter-spacing:.2em; }
+
+  /* 状态板 */
+  .board { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:26px; }
+  .stat { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    border-radius:16px; padding:18px; text-align:center; backdrop-filter:blur(6px); }
+  .stat .num { font-size:40px; font-weight:800; line-height:1.1; }
+  .stat .lbl { color:#a79fd0; font-size:13px; margin-top:4px; letter-spacing:.15em; }
+  .stat.working .num{color:#7ee2a8}.stat.waiting .num{color:#f3d27a}.stat.blocked .num{color:#ff8f8f}
+
+  /* 三层楼 */
+  .building { perspective:900px; display:flex; flex-direction:column; gap:14px; margin-bottom:26px; }
+  .floor { background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:16px 18px 20px;
+    transform:rotateX(4deg); transform-origin:bottom; box-shadow:0 18px 30px rgba(0,0,0,.35); }
+  .floor h2 { font-size:14px; letter-spacing:.25em; color:#cbbff5; margin-bottom:14px; font-weight:600; }
+  .floor h2 span { color:#8d84bd; letter-spacing:.05em; font-weight:400; margin-left:8px; }
+  .desks { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .desk { background:rgba(10,8,26,.55); border:1px solid rgba(255,255,255,.1);
+    border-radius:14px; padding:14px; position:relative; }
+  .desk .who { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .dot.working{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+  .dot.blocked{background:#ff6b6b;box-shadow:0 0 10px #ff6b6b}
+  .dot.idle{background:#8d84bd}
+  .desk .task { color:#b6aede; font-size:12.5px; margin-top:8px; line-height:1.55; min-height:38px; }
+  .desk .st { font-size:11px; letter-spacing:.12em; color:#8d84bd; margin-top:6px; }
+  .desk.boss { border-color:rgba(243,210,122,.55); background:linear-gradient(160deg,rgba(243,210,122,.14),rgba(10,8,26,.55)); }
+
+  /* 拍板面板 */
+  .panel { background:rgba(255,255,255,.05); border:1px solid rgba(243,210,122,.35);
+    border-radius:18px; padding:20px; margin-bottom:22px; }
+  .panel h2 { font-size:17px; letter-spacing:.12em; margin-bottom:4px; }
+  .panel .sub { color:#a79fd0; font-size:12.5px; margin-bottom:16px; }
+  .appr { background:rgba(10,8,26,.55); border:1px solid rgba(255,255,255,.1);
+    border-radius:14px; padding:16px; margin-bottom:12px; transition:opacity .3s; }
+  .appr.done { opacity:.45; }
+  .appr .t { font-weight:700; font-size:15px; margin-bottom:10px; }
+  .appr .rec { color:#f3d27a; font-size:12px; margin-left:8px; font-weight:400; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  button.opt { cursor:pointer; border:1px solid rgba(243,210,122,.5); color:#f7ead0;
+    background:rgba(243,210,122,.08); padding:9px 16px; border-radius:999px; font-size:13.5px; transition:.2s; }
+  button.opt:hover:not(:disabled){ background:rgba(243,210,122,.22); transform:translateY(-1px); }
+  button.opt:disabled{ cursor:default; }
+  button.opt.picked{ background:#f3d27a; color:#241c05; font-weight:700; }
+
+  .queue { background:rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.2);
+    border-radius:18px; padding:18px 20px; }
+  .queue h2 { font-size:15px; letter-spacing:.12em; margin-bottom:10px; }
+  .queue li { list-style:none; color:#cfc8ee; font-size:13.5px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+  .queue li:last-child{border-bottom:none}
+  .queue .empty{color:#8d84bd;font-size:13px}
+  footer { text-align:center; color:#6f67a3; font-size:12px; margin-top:26px; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI 总裁办公室</h1>
+    <p>一人 AI 公司 · 状态板 · 等你拍板</p>
+  </header>
+
+  <section class="board">
+    <div class="stat working"><div class="num" id="nWorking">–</div><div class="lbl">正在干</div></div>
+    <div class="stat waiting"><div class="num" id="nWaiting">–</div><div class="lbl">等你拍板</div></div>
+    <div class="stat blocked"><div class="num" id="nBlocked">–</div><div class="lbl">卡住</div></div>
+  </section>
+
+  <section class="building" id="building"></section>
+
+  <section class="panel">
+    <h2>👑 等你拍板</h2>
+    <p class="sub">点选即批复，条目自动进入执行队列，已批置灰、不可重复执行。</p>
+    <div id="approvals"></div>
+  </section>
+
+  <section class="queue">
+    <h2>✅ 执行队列</h2>
+    <ul id="queueList"><li class="empty">暂无已批条目，去上面拍板试试。</li></ul>
+  </section>
+
+  <footer>本页为开源演示，全部为虚构演示数据（demo），不含真实业务信息。<br>数据结构见仓库 data/demo-state.json，换成你自己的状态表即可驱动。</footer>
+</div>
+
+<script>
+// ===== 演示数据（与 data/demo-state.json 一致）=====
+const DEMO = {
+  summary: { working: 5, waiting_approval: 2, blocked: 1 },
+  workstations: [
+    { id:"boss", name:"董事长办公室", floor:3, status:"idle",    task:"只做三件事：定方向、批复、本人账号动作", boss:true },
+    { id:"gm",   name:"总经理",       floor:2, status:"working", task:"汇总今日定版汇报" },
+    { id:"seo",  name:"SEO 部",       floor:1, status:"working", task:"新页面收录巡检" },
+    { id:"social",name:"社媒部",      floor:1, status:"working", task:"晚高峰帖子排期" },
+    { id:"brand",name:"品牌设计部",   floor:1, status:"blocked", task:"等产品素材到位" },
+    { id:"content",name:"内容部",     floor:1, status:"working", task:"本周第二篇文章成稿" },
+    { id:"engineering",name:"技术部", floor:1, status:"working", task:"移动端验收回归" },
+    { id:"service",name:"客服部",     floor:1, status:"idle",    task:"咨询队列已清空" },
+    { id:"legal",name:"法务部",       floor:1, status:"idle",    task:"政策文本季度复核待排期" }
+  ],
+  approvals: [
+    { id:"APR-0001", title:"下周选品方向二选一（演示）",
+      options:["A 扩充现有品类变体","B 试水新品类小批量"], recommendation:"A", status:"pending" },
+    { id:"APR-0003", title:"新增一个内容栏目是否立项（演示）",
+      options:["A 立项，下周开更","B 先储备选题再议"], recommendation:"B", status:"pending" }
+  ]
+};
+const FLOORS = [
+  { n:3, name:"三楼", desc:"董事长办公室" },
+  { n:2, name:"二楼", desc:"管理层 · 总经理坐镇" },
+  { n:1, name:"一楼", desc:"大堂与执行层" }
+];
+const ST = { working:"● 正在干", blocked:"● 卡住", idle:"○ 待命" };
+
+// 状态板
+function renderBoard(){
+  const waiting = DEMO.approvals.filter(a=>a.status==="pending").length;
+  document.getElementById("nWorking").textContent = DEMO.workstations.filter(w=>w.status==="working").length;
+  document.getElementById("nBlocked").textContent = DEMO.workstations.filter(w=>w.status==="blocked").length;
+  document.getElementById("nWaiting").textContent = waiting;
+}
+// 三层楼 + 工位
+function renderBuilding(){
+  document.getElementById("building").innerHTML = FLOORS.map(f=>{
+    const desks = DEMO.workstations.filter(w=>w.floor===f.n).map(w=>`
+      <div class="desk${w.boss?" boss":""}">
+        <div class="who"><span class="dot ${w.status}"></span>${w.name}</div>
+        <div class="task">${w.task}</div>
+        <div class="st">${ST[w.status]}</div>
+      </div>`).join("");
+    return `<div class="floor"><h2>${f.name}<span>${f.desc}</span></h2><div class="desks">${desks}</div></div>`;
+  }).join("");
+}
+// 拍板面板 + 执行队列
+const queue = [];
+function renderApprovals(){
+  document.getElementById("approvals").innerHTML = DEMO.approvals.map(a=>`
+    <div class="appr${a.status!=="pending"?" done":""}" id="appr-${a.id}">
+      <div class="t">${a.title}<span class="rec">总经理建议 ${a.recommendation}</span></div>
+      <div class="opts">${a.options.map((o,i)=>`
+        <button class="opt" ${a.status!=="pending"?"disabled":""}
+          onclick="approve('${a.id}',${i})">${o}</button>`).join("")}
+      </div>
+    </div>`).join("");
+}
+function renderQueue(){
+  const ul = document.getElementById("queueList");
+  ul.innerHTML = queue.length
+    ? queue.map(q=>`<li>✅ ${q.id} · ${q.title} → 已批「${q.choice}」，等待执行方领取并回写结果</li>`).join("")
+    : `<li class="empty">暂无已批条目，去上面拍板试试。</li>`;
+}
+function approve(id, idx){
+  const a = DEMO.approvals.find(x=>x.id===id);
+  if(!a || a.status!=="pending") return;           // 已批不可重复执行
+  a.status = "approved";
+  queue.push({ id:a.id, title:a.title, choice:a.options[idx] });
+  renderApprovals();
+  const box = document.getElementById("appr-"+id);
+  if(box) box.querySelectorAll("button.opt")[idx].classList.add("picked");
+  renderQueue(); renderBoard();
+}
+renderBoard(); renderBuilding(); renderApprovals(); renderQueue();
+</script>
+</body>
+</html>

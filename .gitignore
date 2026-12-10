@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Env & secrets — never commit real credentials or business data
+.env
+.env.*
+*.key
+*.pem
+secrets/
+private/
+
+# Local state (use demo-state.json as the public sample)
+data/state.json
+data/*.local.json
+
+# Node (if you wire the office to a build step)
+node_modules/
+dist/
